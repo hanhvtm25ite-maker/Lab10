@@ -3,6 +3,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\MyController;
 
 Route::get('/', function () {
     return view('layout');
@@ -51,3 +52,5 @@ Route::post('/save-category-product', [CategoryProduct::class, 'save_category_pr
 Route::get('/unactive-category-product/{category_id}', [CategoryProduct::class, 'unactive_category_product']);
 Route::get('/active-category-product/{category_id}', [CategoryProduct::class, 'active_category_product']);
 Route::get('/delete-category-product/{category_id}', [CategoryProduct::class, 'delete_category_product']);
+// ===================== BAI 5 - CONTROLLER =====================
+Route::get('/test', [MyController::class, 'index']);

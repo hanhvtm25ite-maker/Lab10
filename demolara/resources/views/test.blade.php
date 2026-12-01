@@ -1,11 +1,17 @@
-<!DOCTYPE html>
+
+<!doctype html>
 <html>
-    <head>
+<head>
+    <meta charset="utf-8">
+    <title>Test</title>
+</head>
+<body>
+    <h2>{{ $title }}</h2>
 
-    </head>
-    <body>
-            <p> đây là trang kiểm thử </p>
+    <div>{{ $description }}</div>
 
-            <p> Hôm nay trời nhẹ lên cao tôi buồn không hiểu vì sao tôi buônf</p>
-    </body>
+    Đây là trang Test
+
+    <p>{{ $copyright }}</p>
+</body>
 </html>
