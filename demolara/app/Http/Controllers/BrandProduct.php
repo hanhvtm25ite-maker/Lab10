@@ -94,4 +94,60 @@ class BrandProduct extends Controller
         return redirect('/all-brand-product')
             ->with('message', 'Kích hoạt thương hiệu sản phẩm thành công');
     }
+
+    // ===== BÀI 7 - Câu 1: Sửa thương hiệu =====
+
+    // Hiển thị form sửa thương hiệu
+    public function edit_brand_product($brand_product_id)
+    {
+        if (!$this->AuthLogin()) {
+            return Redirect::to('/admin');
+        }
+
+        $edit_value = Brand::find($brand_product_id);
+
+        if (!$edit_value) {
+            return redirect('/all-brand-product')
+                ->with('message', 'Không tìm thấy thương hiệu cần sửa');
+        }
+
+        return view('admin.edit_brand_product')
+            ->with('edit_value', $edit_value);
+    }
+
+    // Cập nhật thương hiệu
+    public function update_brand_product(Request $request, $brand_product_id)
+    {
+        if (!$this->AuthLogin()) {
+            return Redirect::to('/admin');
+        }
+
+        $data = $request->all();
+
+        $brand = Brand::find($brand_product_id);
+        $brand->brand_name = $data['brand_product_name'];
+        $brand->brand_slug = $data['brand_product_slug'];
+        $brand->brand_desc = $data['brand_product_desc'];
+        $brand->brand_status = $data['brand_product_status'];
+        $brand->save();
+
+        return redirect('/all-brand-product')
+            ->with('message', 'Cập nhật thương hiệu sản phẩm thành công');
+    }
+
+    // ===== BÀI 7 - Câu 2: Xóa thương hiệu =====
+
+    public function delete_brand_product($brand_product_id)
+    {
+        if (!$this->AuthLogin()) {
+            return Redirect::to('/admin');
+        }
+
+        DB::table('tbl_brand')
+            ->where('brand_id', $brand_product_id)
+            ->delete();
+
+        return redirect('/all-brand-product')
+            ->with('message', 'Xóa thương hiệu sản phẩm thành công');
+    }
 }

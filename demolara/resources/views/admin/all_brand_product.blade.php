@@ -27,6 +27,7 @@
                         <th>Tên thương hiệu</th>
                         <th>Brand Slug</th>
                         <th>Hiển thị</th>
+                        <th style="width:60px;"></th>
                     </tr>
                 </thead>
 
@@ -54,6 +55,15 @@
                                     <i class="fa fa-thumbs-down text-danger" style="font-size:18px;"></i>
                                 </a>
                             @endif
+                        </td>
+
+                        <td>
+                            <a href="{{ URL::to('/edit-brand-product/'.$brand_pro->brand_id) }}" class="active styling-edit" ui-toggle-class="" title="Sửa">
+                                <i class="fa fa-pencil-square-o text-success text-active"></i>
+                            </a>
+                            <a onclick="return confirm('Bạn có chắc là muốn xóa thương hiệu này ko?')" href="{{ URL::to('/delete-brand-product/'.$brand_pro->brand_id) }}" class="active styling-edit" ui-toggle-class="" title="Xóa">
+                                <i class="fa fa-times text-danger text"></i>
+                            </a>
                         </td>
                     </tr>
                     @endforeach

@@ -58,6 +58,11 @@ Route::post('/save-brand-product', [BrandProduct::class, 'save_brand_product']);
 Route::get('/unactive-brand-product/{brand_product_id}', [BrandProduct::class, 'unactive_brand_product']);
 Route::get('/active-brand-product/{brand_product_id}', [BrandProduct::class, 'active_brand_product']);
 
+// Sửa và xóa thương hiệu (bài 7)
+Route::get('/edit-brand-product/{brand_product_id}', [BrandProduct::class, 'edit_brand_product']);
+Route::post('/update-brand-product/{brand_product_id}', [BrandProduct::class, 'update_brand_product']);
+Route::get('/delete-brand-product/{brand_product_id}', [BrandProduct::class, 'delete_brand_product']);
+
 
 
 // ===================== BÀI 5 - CONTROLLER =====================
