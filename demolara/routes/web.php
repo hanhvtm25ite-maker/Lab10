@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\MyController;
 use App\Http\Controllers\CategoryProduct;
+use App\Http\Controllers\BrandProduct;
 use App\Http\Controllers\PostController;
 
 Route::get('/', [HomeController::class, 'index']);
@@ -48,6 +49,14 @@ Route::post('/save-category-product', [CategoryProduct::class, 'save_category_pr
 Route::get('/unactive-category-product/{category_id}', [CategoryProduct::class, 'unactive_category_product']);
 Route::get('/active-category-product/{category_id}', [CategoryProduct::class, 'active_category_product']);
 Route::get('/delete-category-product/{category_id}', [CategoryProduct::class, 'delete_category_product']);
+
+// ===================== THƯƠNG HIỆU SẢN PHẨM =====================
+
+Route::get('/add-brand-product', [BrandProduct::class, 'add_brand_product']);
+Route::get('/all-brand-product', [BrandProduct::class, 'all_brand_product']);
+Route::post('/save-brand-product', [BrandProduct::class, 'save_brand_product']);
+Route::get('/unactive-brand-product/{brand_product_id}', [BrandProduct::class, 'unactive_brand_product']);
+Route::get('/active-brand-product/{brand_product_id}', [BrandProduct::class, 'active_brand_product']);
 
 
 
