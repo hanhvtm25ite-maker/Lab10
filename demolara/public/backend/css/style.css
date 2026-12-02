@@ -3264,3 +3264,159 @@ input.ggg:focus {
         margin-left: 12px;
     }
 }
+
+/* ===== DASHBOARD ADMIN ===== */
+
+.admin-welcome-card {
+    background: #fff;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-left: 5px solid #926383;
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+
+.admin-welcome-card h3 {
+    color: #926383;
+    font-size: 23px;
+    font-weight: 600;
+    margin-top: 0;
+}
+
+.admin-welcome-card p {
+    color: #777;
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+.admin-stat-box {
+    background: #fff;
+    padding: 25px 15px;
+    margin-bottom: 25px;
+    text-align: center;
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    transition: all 0.3s ease;
+}
+
+.admin-stat-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+}
+
+.admin-stat-box .icon {
+    font-size: 32px;
+    color: #926383;
+    margin-bottom: 10px;
+}
+
+.admin-stat-box h4 {
+    font-size: 28px;
+    color: #333;
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+.admin-stat-box p {
+    color: #888;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* TIÊU ĐỀ KHU VỰC */
+
+.admin-section-title {
+    font-size: 20px;
+    color: #444;
+    font-weight: 600;
+    margin: 10px 0 20px;
+}
+
+.admin-section-title i {
+    color: #926383;
+    margin-right: 8px;
+}
+
+/* THẺ BÀI THỰC HÀNH */
+
+.admin-exercise-card {
+    background: #fff;
+    padding: 25px 20px;
+    margin-bottom: 25px;
+    min-height: 250px;
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    transition: all 0.3s ease;
+}
+
+.admin-exercise-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+}
+
+.exercise-icon {
+    width: 55px;
+    height: 55px;
+    line-height: 55px;
+    text-align: center;
+    background: #f5edf3;
+    color: #926383;
+    border-radius: 50%;
+    font-size: 24px;
+}
+
+.admin-exercise-card h4 {
+    color: #444;
+    font-size: 17px;
+    font-weight: 600;
+    margin-top: 18px;
+}
+
+.admin-exercise-card p {
+    color: #888;
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 55px;
+}
+
+.exercise-status {
+    display: inline-block;
+    background: #e7f5ed;
+    color: #26965b;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.exercise-button {
+    display: inline-block;
+    background: #926383;
+    color: #fff;
+    padding: 9px 15px;
+    border-radius: 4px;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.exercise-button:hover {
+    background: #76506d;
+    color: #fff;
+    text-decoration: none;
+}
+
+/* HƯỚNG DẪN */
+
+.admin-guide {
+    border-left-color: #926383;
+    margin-top: 5px;
+}
+
+.admin-guide p {
+    line-height: 2;
+    margin-top: 12px;
+}
+
+.admin-guide p i {
+    color: #926383;
+    margin-right: 7px;
+}

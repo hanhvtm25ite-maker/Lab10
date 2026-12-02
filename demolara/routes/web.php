@@ -1,14 +1,12 @@
-
 <?php
-
+use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\MyController;
+use App\Http\Controllers\CategoryProduct;
+use App\Http\Controllers\PostController;
 
-Route::get('/', function () {
-    return view('layout');
-});
-
+Route::get('/', [HomeController::class, 'index']);
 Route::get('/homenhe', 'App\Http\Controllers\HomeController@index');
 Route::get('/tintuc', 'App\Http\Controllers\HomeController@hamtin');
 
@@ -28,8 +26,7 @@ Route::get('/news', [App\Http\Controllers\NewsController::class, 'index']);
 
 Route::get('/kiemthu', 'App\Http\Controllers\AdminController@index1');
 
-
-// PHẦN QUẢN TRỊ ADMIN
+// ===================== PHẦN QUẢN TRỊ ADMIN =====================
 
 // Hiển thị trang đăng nhập
 Route::get('/admin', [AdminController::class, 'index']);
@@ -44,7 +41,6 @@ Route::get('/dashboard', [AdminController::class, 'show_dashboard']);
 Route::get('/logout', [AdminController::class, 'logout']);
 
 // ===================== DANH MỤC SẢN PHẨM =====================
-use App\Http\Controllers\CategoryProduct;
 
 Route::get('/add-category-product', [CategoryProduct::class, 'add_category_product']);
 Route::get('/all-category-product', [CategoryProduct::class, 'all_category_product']);
@@ -52,5 +48,17 @@ Route::post('/save-category-product', [CategoryProduct::class, 'save_category_pr
 Route::get('/unactive-category-product/{category_id}', [CategoryProduct::class, 'unactive_category_product']);
 Route::get('/active-category-product/{category_id}', [CategoryProduct::class, 'active_category_product']);
 Route::get('/delete-category-product/{category_id}', [CategoryProduct::class, 'delete_category_product']);
-// ===================== BAI 5 - CONTROLLER =====================
+
+
+
+// ===================== BÀI 5 - CONTROLLER =====================
+
 Route::get('/test', [MyController::class, 'index']);
+
+// ===================== BÀI 8 - VALIDATION FORM =====================
+
+// Hiển thị form
+Route::get('/posts/create', [PostController::class, 'create']);
+
+// Xử lý và kiểm tra dữ liệu
+Route::post('/posts', [PostController::class, 'store'])->name('posts.store');

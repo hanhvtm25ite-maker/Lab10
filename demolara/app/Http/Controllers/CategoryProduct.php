@@ -4,18 +4,42 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Redirect;
 
 class CategoryProduct extends Controller
 {
+    // Kiểm tra đăng nhập admin (giống cách làm ở AdminController)
+    public function AuthLogin()
+    {
+        $admin_id = Session::get('admin_id');
+
+        if ($admin_id) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    // ===== BÀI 4 =====
+
     // Hiển thị form thêm danh mục
     public function add_category_product()
     {
+        if (!$this->AuthLogin()) {
+            return Redirect::to('/admin');
+        }
+
         return view('admin.add_category_product');
     }
 
     // Liệt kê danh mục sản phẩm
     public function all_category_product()
     {
+        if (!$this->AuthLogin()) {
+            return Redirect::to('/admin');
+        }
+
         $all_category_product = DB::table('tbl_category_product')->get();
 
         return view('admin.all_category_product')
@@ -25,6 +49,10 @@ class CategoryProduct extends Controller
     // Lưu danh mục sản phẩm
     public function save_category_product(Request $request)
     {
+        if (!$this->AuthLogin()) {
+            return Redirect::to('/admin');
+        }
+
         $data = array();
 
         $data['category_name'] = $request->category_product_name;
@@ -41,29 +69,43 @@ class CategoryProduct extends Controller
             ->with('message', 'Thêm danh mục sản phẩm thành công!');
     }
 
-    // Kích hoạt danh mục
+    // ===== BÀI 5 - Nội dung 2: ẩn / hiện danh mục (1 là hiện, 0 là ẩn) =====
+
     public function active_category_product($category_id)
     {
+        if (!$this->AuthLogin()) {
+            return Redirect::to('/admin');
+        }
+
         DB::table('tbl_category_product')
             ->where('category_id', $category_id)
             ->update(['category_status' => 1]);
 
-        return redirect('/all-category-product');
+        return redirect('/all-category-product')
+            ->with('message', 'Kích hoạt danh mục sản phẩm thành công');
     }
 
-    // Ẩn danh mục
     public function unactive_category_product($category_id)
     {
+        if (!$this->AuthLogin()) {
+            return Redirect::to('/admin');
+        }
+
         DB::table('tbl_category_product')
             ->where('category_id', $category_id)
             ->update(['category_status' => 0]);
 
-        return redirect('/all-category-product');
+        return redirect('/all-category-product')
+            ->with('message', 'Ẩn danh mục sản phẩm, update thành công');
     }
 
     // Xóa danh mục
     public function delete_category_product($category_id)
     {
+        if (!$this->AuthLogin()) {
+            return Redirect::to('/admin');
+        }
+
         DB::table('tbl_category_product')
             ->where('category_id', $category_id)
             ->delete();
