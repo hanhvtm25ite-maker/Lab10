@@ -49,6 +49,9 @@ Route::post('/save-category-product', [CategoryProduct::class, 'save_category_pr
 Route::get('/unactive-category-product/{category_id}', [CategoryProduct::class, 'unactive_category_product']);
 Route::get('/active-category-product/{category_id}', [CategoryProduct::class, 'active_category_product']);
 Route::get('/delete-category-product/{category_id}', [CategoryProduct::class, 'delete_category_product']);
+// Sửa và cập nhật danh mục sản phẩm
+Route::get('/edit-category-product/{category_id}', [CategoryProduct::class, 'edit_category_product']);
+Route::post('/update-category-product/{category_id}', [CategoryProduct::class, 'update_category_product']);
 
 // ===================== THƯƠNG HIỆU SẢN PHẨM =====================
 
